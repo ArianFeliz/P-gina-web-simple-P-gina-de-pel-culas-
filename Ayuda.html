@@ -1,42 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=League+Gothic&display=swap" rel="stylesheet">
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="Estilo.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AYUDA</title>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Centro de ayuda de PelisArian.">
+    <title>Ayuda | PelisArian</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="Estilo.css"><script src="JS.js" defer></script>
 </head>
 <body>
-
-    <header>
-        <img src="assets/headerlogo-removebg-preview.png" alt="logo">
-    </header>
-    
-    <navbar>
-        <a href="index.html">INICIO</a>
-        <a href="informacion.html">INFORMACIÓN</a>
-        <a href="ayuda.html">AYUDA</a>
-    </navbar>
-
-    <div class="Text-1">
-        ¿ En Qué Podemos Ayudarte ?
-    </div>
-
-<br>
-<br>
-<br>
-
-    <div class="formulario">
-     <p>Describe tu problema </p>
-       <textarea class="respuesta"></textarea>
-       <input class="enviar" type="submit" value="Reportar" name="Reportes">
-    </div>
-
-<br>
-<br>
-<br>
+    <header class="site-header"><a class="brand" href="index.html" aria-label="PelisArian, inicio"><img src="assets/headerlogo-removebg-preview.png" alt="PelisArian"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">Abrir menú</span></button><nav id="main-nav" class="main-nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="index.html#catalogo">Catálogo</a><a href="informacion.html">Sobre nosotros</a><a class="active" href="ayuda.html">Ayuda</a></nav></header>
+    <main>
+        <section class="page-intro section-wrap help-intro"><p class="eyebrow">Estamos para ayudarte</p><h1>¿En qué podemos<br><span>ayudarte?</span></h1><p>Cuéntanos qué necesitas y te responderemos lo antes posible.</p></section>
+        <section class="help-layout section-wrap">
+            <div class="faq-list"><h2>Preguntas frecuentes</h2><details><summary>¿PelisArian es gratuito?</summary><p>Sí, el catálogo está disponible para descubrirlo sin coste.</p></details><details><summary>¿Cómo busco una película?</summary><p>Escribe su nombre en el buscador o filtra el catálogo por género.</p></details><details><summary>¿Puedo sugerir un título?</summary><p>Claro. Usa el formulario y selecciona “Sugerencia” para enviarnos tu idea.</p></details></div>
+            <form id="help-form" class="help-form"><h2>Escríbenos</h2><label for="email">Tu correo</label><input id="email" name="email" type="email" placeholder="nombre@correo.com" required><label for="topic">Motivo</label><select id="topic" name="topic"><option>Consulta general</option><option>Sugerencia</option><option>Reportar un problema</option></select><label for="message">Mensaje</label><textarea id="message" name="message" rows="5" placeholder="Describe cómo podemos ayudarte..." required></textarea><button class="button button-primary" type="submit">Enviar mensaje <span aria-hidden="true">→</span></button><p id="form-status" class="form-status" role="status"></p></form>
+        </section>
+    </main>
+    <footer class="site-footer"><a class="brand brand-small" href="index.html"><img src="assets/headerlogo-removebg-preview.png" alt="PelisArian"></a><p>Historias para cada momento.</p><p>© <span class="current-year">2026</span> PelisArian</p></footer>
 </body>
 </html>

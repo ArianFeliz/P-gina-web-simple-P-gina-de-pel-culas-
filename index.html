@@ -1,48 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=League+Gothic&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre películas y series recomendadas en PelisArian.">
+    <title>Películas y series | PelisArian</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Estilo.css">
-    <title>PelisArian</title>
+    <script src="JS.js" defer></script>
 </head>
 <body>
-    
-<header>
-    <img src="assets/headerlogo-removebg-preview.png" alt="logo">
-</header>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="PelisArian, inicio">
+            <img src="assets/headerlogo-removebg-preview.png" alt="PelisArian">
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span><span class="sr-only">Abrir menú</span>
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+            <a class="active" href="index.html">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="informacion.html">Sobre nosotros</a>
+            <a href="ayuda.html">Ayuda</a>
+        </nav>
+    </header>
 
-<navbar>
-    <a href="index.html">INICIO</a>
-    <a href="informacion.html">INFORMACIÓN</a>
-    <a href="ayuda.html">AYUDA</a>
-</navbar>
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Tu próxima historia empieza aquí</p>
+                <h1>Grandes películas.<br><span>Grandes momentos.</span></h1>
+                <p class="hero-copy">Explora una selección de aventuras, acción y ciencia ficción para disfrutar cuando quieras.</p>
+                <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-glow"></div>
+                <img src="assets/dune_poster.jpeg" alt="">
+                <img src="assets/deadpoolxwolverine_poster.jpeg" alt="">
+            </div>
+        </section>
 
-<div class="container">
-   <div class="peliculas">
-    <img src="assets/thor-ragnarok-poster-hulk.avif" alt="marvel2">
-    <img src="assets/daredevil-born-again-poster.avif" alt="marvel3">
-    <img src="assets/Captain-America-Brave-New-World-Poster.webp" alt="marvel">
-    <img src="assets/minecraft_poster.jpeg" alt="minecraft">
-    <img src="assets/invincible s4_poster.jpg" alt="heroes">
-   </div>
-</div>
+        <section id="catalogo" class="catalog section-wrap">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Colección destacada</p>
+                    <h2>Encuentra algo increíble</h2>
+                </div>
+                <p id="results-count" class="results-count">10 títulos</p>
+            </div>
+            <div class="catalog-tools">
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="search-input" type="search" placeholder="Buscar una película..." autocomplete="off">
+                </label>
+                <div class="filter-group" role="group" aria-label="Filtrar por género">
+                    <button class="filter-button active" data-filter="all" type="button">Todos</button>
+                    <button class="filter-button" data-filter="Acción" type="button">Acción</button>
+                    <button class="filter-button" data-filter="Ciencia ficción" type="button">Ciencia ficción</button>
+                    <button class="filter-button" data-filter="Aventura" type="button">Aventura</button>
+                </div>
+            </div>
+            <div id="movie-grid" class="movie-grid"></div>
+            <p id="empty-state" class="empty-state" hidden>No encontramos títulos con esa búsqueda. Prueba con otro término.</p>
+        </section>
 
-<div class="container2">
-    <div class="peliculas2">
-        <img src="assets/moonfall_poster.jpeg" alt="marvel2">
-    <img src="assets/jaws_poster.jpeg" alt="marvel3">
-    <img src="assets/jonkwick_poster.jpeg" alt="marvel">
-    <img src="assets/deadpoolxwolverine_poster.jpeg" alt="minecraft">
-    <img src="assets/dune_poster.jpeg" alt="heroes">
-    </div>
-</div>
-<br>
-<br>
-<br>
-    
+        <section class="callout section-wrap">
+            <div>
+                <p class="eyebrow">Siempre hay algo nuevo</p>
+                <h2>Guarda tus favoritas y vuelve cuando quieras.</h2>
+            </div>
+            <a class="button button-secondary" href="informacion.html">Conoce PelisArian <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand brand-small" href="index.html"><img src="assets/headerlogo-removebg-preview.png" alt="PelisArian"></a>
+        <p>Historias para cada momento.</p>
+        <p>© <span class="current-year">2026</span> PelisArian</p>
+    </footer>
+
+    <dialog id="movie-dialog" class="movie-dialog">
+        <button class="dialog-close" type="button" aria-label="Cerrar detalles">×</button>
+        <div id="dialog-content"></div>
+    </dialog>
 </body>
 </html>
