@@ -1,6 +1,6 @@
 # PelisArian
 
-Portal web responsive para descubrir películas y series.
+Portal web responsive para descubrir tráilers de películas y series.
 
 ## Incluye
 

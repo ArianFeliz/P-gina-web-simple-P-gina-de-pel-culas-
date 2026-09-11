@@ -64,7 +64,9 @@ if (grid) {
 function openMovie(movie) {
     const dialog = $("#movie-dialog");
     if (!dialog) return;
-    $("#dialog-content").innerHTML = `<div class="dialog-inner"><img src="${movie.image}" alt="Póster de ${movie.title}"><div><p class="eyebrow">${movie.genre} · ${movie.year}</p><h2>${movie.title}</h2><p>${movie.description}</p><strong>★ ${movie.rating} / 10</strong></div></div>`;
+    const query = encodeURIComponent(`${movie.title} ${movie.year} tráiler oficial`);
+    const embedSrc = `https://www.youtube.com/embed?listType=search&list=${query}&autoplay=0`;
+    $("#dialog-content").innerHTML = `<div class="dialog-inner"><img src="${movie.image}" alt="Póster de ${movie.title}"><div><p class="eyebrow">${movie.genre} · ${movie.year}</p><h2>${movie.title}</h2><p>${movie.description}</p><strong>★ ${movie.rating} / 10</strong></div></div><div class="trailer-embed"><iframe src="${embedSrc}" title="Tráiler de ${movie.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
     dialog.showModal();
 }
 $(".dialog-close")?.addEventListener("click", () => $("#movie-dialog").close());
